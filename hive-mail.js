@@ -9,7 +9,6 @@ function quantitesHive(v){
 }
 function detailArticleHive(v,qty){
   const parts=[`${qty} × ${v.produitNom}`,`Couleur : ${v.couleur}`,`Taille : ${v.taille}`];
-  if(v.motif)parts.push(`Motif : ${v.motif}`);
   return parts.join(' – ');
 }
 function commentaireHive(v){
