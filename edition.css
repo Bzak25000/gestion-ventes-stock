@@ -13,3 +13,5 @@
 #uncovered-stock { display:flex; gap:16px; align-items:center; justify-content:space-between; margin-bottom:16px; flex-wrap:wrap; }
 .supplier-note { max-width:240px; white-space:pre-wrap; color:var(--text-secondary); font-size:12px; margin-top:4px; overflow-wrap:anywhere; }
 @media(max-width:640px){ .edit-grid{grid-template-columns:1fr 1fr;} .edit-line{padding:12px;} .edit-dialog{padding:16px;} .edit-footer .btn,.client-edit-actions .btn{white-space:normal;} }
+
+.hive-mail-sent { align-self:center; color:var(--success); font-size:12px; }

@@ -178,7 +178,7 @@ tbody tr:hover { background:var(--surface-2); }
 </style>
 <link rel="stylesheet" href="commandes.css?v=3">
 <link rel="stylesheet" href="logistique.css?v=4">
-<link rel="stylesheet" href="edition.css?v=5">
+<link rel="stylesheet" href="edition.css?v=5.1">
 <link rel="stylesheet" href="stock-navigation.css?v=6.2">
 </head>
 <body>
@@ -2481,11 +2481,12 @@ function renderRecommandations(){
 <script src="tailles.js?v=6.1"></script>
 <script src="stock-navigation.js?v=6.2"></script>
 <script src="commandes.js?v=6.2"></script>
-<script src="clients.js?v=6"></script>
-<script src="logistique.js?v=6"></script>
+<script src="clients.js?v=6.3"></script>
+<script src="logistique.js?v=6.3"></script>
 <script src="edition.js?v=6"></script>
 <script src="approvisionnement.js?v=6"></script>
 <script src="stock-historique.js?v=4"></script>
+<script src="hive-mail.js?v=1"></script>
 <script>
 // ─── Boot ─────────────────────────────────────────────────────────────────────
 normaliserDestinationsCommandes();
@@ -2501,6 +2502,7 @@ initCommandesClients();
 initLogistique();
 initEditionCommandes();
 initApprovisionnement();
+initMailHive();
 dbxInit();
 </script>
 </body>

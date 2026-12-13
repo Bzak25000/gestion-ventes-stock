@@ -160,7 +160,7 @@ function renderCommandesClients(){
       <details class="client-order-group">
         <summary><span><strong>${escapeHtml(g.client)}</strong><small>${escapeHtml(g.ref)} · ${escapeHtml(g.date)} · ${g.lignes.length} ligne(s)</small></span><strong>${fmt(g.lignes.reduce((s,l)=>s+l.caTTC,0))} TTC</strong></summary>
         <div class="cart-table"><table><thead><tr><th>Article</th><th>Déclinaison</th><th>Qté</th><th>Total TTC</th></tr></thead><tbody>${g.lignes.map(l=>`<tr><td>${escapeHtml(l.produitNom)}</td><td>${escapeHtml(l.couleur)} · ${escapeHtml(l.motif)} · ${escapeHtml(l.taille)}</td><td>${l.qty}</td><td>${fmt(l.caTTC)}</td></tr>`).join('')}</tbody></table></div>
-        <div class="client-edit-actions"><button class="btn" data-complete-client-order="${escapeHtml(g.id)}">Ajouter des articles</button><button class="btn" data-edit-client="${escapeHtml(g.id)}">Modifier la commande</button><button class="btn danger" data-delete-client="${escapeHtml(g.id)}">Supprimer la commande</button></div>
+        <div class="client-edit-actions">${typeof boutonMailHive==='function'?boutonMailHive(g):''}<button class="btn" data-complete-client-order="${escapeHtml(g.id)}">Ajouter des articles</button><button class="btn" data-edit-client="${escapeHtml(g.id)}">Modifier la commande</button><button class="btn danger" data-delete-client="${escapeHtml(g.id)}">Supprimer la commande</button></div>
       </details>`).join(''):'<p class="orders-sub">Les commandes enregistrées apparaîtront ici, regroupées par référence et par client.</p>');
 }
 function resetPanierClient(){

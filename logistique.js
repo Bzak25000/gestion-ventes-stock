@@ -115,6 +115,7 @@ function renderLogistique(){
         <span class="log-step-number" aria-hidden="true">${i<stageIndex?'<i class="fas fa-check"></i>':i+1}</span><span>${e.label}</span></button></li>`).join('')}</ol>
       <div class="log-delivery"><div><span class="log-detail-label">Mode de livraison</span><strong><i class="fas ${['retrait','main_propre'].includes(info.modeLivraison)?'fa-handshake':'fa-truck'}" aria-hidden="true"></i> ${logModeLibelle(info.modeLivraison)}</strong>${info.precisionLivraison?`<p>${escapeHtml(info.precisionLivraison)}</p>`:''}</div>
       <button class="btn" data-log-edit="${escapeHtml(g.id)}">Modifier le suivi</button></div>
+      ${typeof boutonMailHive==='function'?`<div class="client-edit-actions">${boutonMailHive(g)}</div>`:''}
       ${info.note?`<p class="log-note-text">${escapeHtml(info.note)}</p>`:''}
       ${manque?`<p class="log-supply-warning"><i class="fas fa-box-open" aria-hidden="true"></i> ${manque} article(s) restent à commander auprès de The Hive. Aucune réception client n’est à saisir.</p>`:''}
       <details class="log-details"><summary>Détail des ${g.lignes.length} ligne(s) de la commande</summary><ul>${g.lignes.map(l=>`<li><span><strong>${escapeHtml(l.produitNom)}</strong><small>${escapeHtml(l.couleur)} · ${escapeHtml(l.motif)} · ${escapeHtml(l.taille)}</small></span><strong>× ${l.qty}</strong></li>`).join('')}</ul></details>
